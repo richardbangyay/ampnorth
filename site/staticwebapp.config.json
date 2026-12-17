@@ -1,0 +1,51 @@
+{
+  "routes": [
+    {
+      "route": "/vehicles",
+      "rewrite": "/vehicles.html"
+    },
+    {
+      "route": "/charging",
+      "rewrite": "/charging.html"
+    },
+    {
+      "route": "/why-electric",
+      "rewrite": "/why-electric.html"
+    },
+    {
+      "route": "/about",
+      "rewrite": "/about.html"
+    },
+    {
+      "route": "/faq",
+      "rewrite": "/faq.html"
+    },
+    {
+      "route": "/contact",
+      "rewrite": "/contact.html"
+    },
+    {
+      "route": "/assets/*",
+      "headers": {
+        "cache-control": "public, max-age=604800"
+      }
+    }
+  ],
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html",
+      "statusCode": 404
+    }
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'"
+  },
+  "mimeTypes": {
+    ".json": "application/json"
+  }
+}
